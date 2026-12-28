@@ -1,0 +1,157 @@
+{
+  "client": "Thunder Client",
+  "collectionName": "MotoSync REST API",
+  "version": "1.2",
+  "dateExported": "2026-12-26T00:00:00.000Z",
+  "folders": [],
+  "requests": [
+    {
+      "colId": "motosync",
+      "containerId": "",
+      "name": "List products",
+      "method": "GET",
+      "url": "http://localhost:5000/api/products",
+      "headers": [],
+      "_id": "list-products"
+    },
+    {
+      "colId": "motosync",
+      "containerId": "",
+      "name": "Get product",
+      "method": "GET",
+      "url": "http://localhost:5000/api/products/1",
+      "headers": [],
+      "_id": "get-product"
+    },
+    {
+      "colId": "motosync",
+      "containerId": "",
+      "name": "Create product",
+      "method": "POST",
+      "url": "http://localhost:5000/api/products",
+      "headers": [
+        {
+          "name": "X-API-Key",
+          "value": "{{apiKey}}"
+        }
+      ],
+      "_id": "create-product",
+      "body": {
+        "type": "formdata",
+        "raw": "",
+        "form": [
+          {
+            "name": "name",
+            "value": "Test Wiper Blade"
+          },
+          {
+            "name": "brand",
+            "value": "Bosch"
+          },
+          {
+            "name": "part_number",
+            "value": "WB-TEST-001"
+          },
+          {
+            "name": "category_id",
+            "value": "1"
+          },
+          {
+            "name": "price",
+            "value": "1500"
+          },
+          {
+            "name": "stock",
+            "value": "10"
+          },
+          {
+            "name": "description",
+            "value": "Test item"
+          }
+        ]
+      }
+    },
+    {
+      "colId": "motosync",
+      "containerId": "",
+      "name": "Login",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/login",
+      "headers": [],
+      "_id": "login",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"owais@example.com\",\n  \"password\": \"Password@123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "colId": "motosync",
+      "containerId": "",
+      "name": "Admin login",
+      "method": "POST",
+      "url": "http://localhost:5000/api/auth/admin-login",
+      "headers": [],
+      "_id": "admin-login",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"email\": \"admin@motosync.local\",\n  \"password\": \"Admin@123\"\n}",
+        "form": []
+      }
+    },
+    {
+      "colId": "motosync",
+      "containerId": "",
+      "name": "My profile",
+      "method": "GET",
+      "url": "http://localhost:5000/api/auth/me",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "_id": "my-profile"
+    },
+    {
+      "colId": "motosync",
+      "containerId": "",
+      "name": "My cart",
+      "method": "GET",
+      "url": "http://localhost:5000/api/cart",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "_id": "my-cart"
+    },
+    {
+      "colId": "motosync",
+      "containerId": "",
+      "name": "Admin dashboard",
+      "method": "GET",
+      "url": "http://localhost:5000/api/admin/dashboard",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{token}}"
+        }
+      ],
+      "_id": "admin-dashboard"
+    }
+  ],
+  "settings": {
+    "vars": [
+      {
+        "name": "token",
+        "value": ""
+      },
+      {
+        "name": "apiKey",
+        "value": ""
+      }
+    ]
+  }
+}
